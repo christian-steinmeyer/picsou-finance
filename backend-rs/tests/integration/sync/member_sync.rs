@@ -218,26 +218,30 @@ async fn resync_scheduled_runs_canonical_order_and_skips_manual_brokers() {
 }
 
 #[tokio::test]
-async fn resync_for_user_includes_degiro_and_filters_in_canonical_order() {
+async fn resync_for_user_includes_manual_brokers_and_filters_in_canonical_order() {
     let app = TestApp::with_admin().await;
     let sidecars = Arc::new(RecordingSidecars::new());
     app.state.sync.set_sidecars(sidecars.clone());
     let mid = member_id(&app).await;
 
     let full = member_sync::resync_for_user(&app.state, mid, None).await;
-    assert_eq!(full.len(), 23);
+    assert_eq!(full.len(), CANONICAL_ORDER.len());
     let degiro = full.iter().find(|r| r.source == "degiro").unwrap();
     assert_eq!(degiro.status, SyncStatus::Synced);
     assert!(sidecars.calls().contains(&"degiro"));
 
     sidecars.calls.lock().unwrap().clear();
-    let filter: HashSet<String> = ["louve", "amundi", "revolut", "unknown-source"]
+    let filter: HashSet<String> = ["louve", "comdirect", "amundi", "revolut", "unknown-source"]
         .into_iter()
         .map(str::to_owned)
         .collect();
     let subset = member_sync::resync_for_user(&app.state, mid, Some(&filter)).await;
     let subset_sources: Vec<&str> = subset.iter().map(|r| r.source.as_str()).collect();
-    assert_eq!(subset_sources, vec!["revolut", "amundi", "louve"]);
+    assert_eq!(
+        subset_sources,
+        vec!["revolut", "amundi", "comdirect", "louve"]
+    );
+    assert_eq!(subset[2].status, SyncStatus::SkippedNotConnected);
     assert_eq!(sidecars.calls(), vec!["revolut", "amundi"]);
 }
 
