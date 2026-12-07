@@ -5,6 +5,9 @@ use super::model::{Account, AccountType};
 
 pub const BOURSE_DIRECT: &str = "Bourse Direct";
 pub const AMUNDI: &str = "Amundi Épargne Salariale";
+pub const COMDIRECT: &str = "comdirect";
+pub const COMDIRECT_ID_PREFIX: &str = "comdirect_";
+pub const COMDIRECT_UNQUOTED_PREFIX: &str = "COMDIRECT-";
 pub const CMES: &str = "Crédit Mutuel Épargne Salariale";
 pub const NATIXIS: &str = "Natixis Interépargne";
 pub const BOURSO: &str = "BoursoBank";
@@ -43,18 +46,31 @@ pub const NEVER_MARKET_PRICED: &[&str] = &[NATIXIS, CMES];
 pub const NATIXIS_FUND_CODE_PREFIX: &str = "NATIXIS-";
 pub const CMES_FUND_CODE_PREFIX: &str = "CMES-";
 
-/// A Natixis or CMES fund code: no market quotes it, so neither Yahoo (prices, history,
-/// dividends) nor Nasdaq is asked for one.
-pub fn is_fund_code(ticker: &str) -> bool {
+/// Provider codes without a market ticker (including comdirect nominal positions).
+pub fn is_unquoted_instrument(ticker: &str) -> bool {
     let upper = ticker.trim().to_uppercase();
-    [NATIXIS_FUND_CODE_PREFIX, CMES_FUND_CODE_PREFIX]
-        .iter()
-        .any(|prefix| upper.starts_with(prefix))
+    [
+        NATIXIS_FUND_CODE_PREFIX,
+        CMES_FUND_CODE_PREFIX,
+        COMDIRECT_UNQUOTED_PREFIX,
+    ]
+    .iter()
+    .any(|prefix| upper.starts_with(prefix))
 }
 
-/// AccountService.isProviderValued: a synced CORUM Life contract, or a provider-valued provider.
+pub fn is_comdirect_depot(account: &Account) -> bool {
+    !account.is_manual
+        && account.requisition_id.is_none()
+        && account
+            .external_account_id
+            .as_deref()
+            .is_some_and(|id| id.starts_with(COMDIRECT_ID_PREFIX))
+}
+
+/// A synced CORUM Life contract, comdirect depot, or provider-valued provider.
 pub fn is_provider_valued(account: &Account) -> bool {
     account.is_synced_corum_life()
+        || is_comdirect_depot(account)
         || account
             .provider
             .as_deref()

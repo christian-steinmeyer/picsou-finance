@@ -78,7 +78,8 @@ async fn scpi_links(db: impl DbExec<'_>, member_id: i64) -> sqlx::Result<ScpiLin
 }
 
 /// The external-id prefixes of the syncs that own one connection per member.
-const SINGLETON_PREFIXES: [(&str, ConnectionKind); 13] = [
+const SINGLETON_PREFIXES: [(&str, ConnectionKind); 14] = [
+    (providers::COMDIRECT_ID_PREFIX, ConnectionKind::Comdirect),
     ("amundi_", ConnectionKind::Amundi),
     ("cmes_", ConnectionKind::Cmes),
     ("cic_", ConnectionKind::Cic),
@@ -199,6 +200,7 @@ async fn label(
         K::BourseDirect => "Bourse Direct".to_owned(),
         K::Bourso => "BoursoBank".to_owned(),
         K::Fortuneo => "Fortuneo".to_owned(),
+        K::Comdirect => providers::COMDIRECT.to_owned(),
         K::Degiro => "DEGIRO".to_owned(),
         K::Corum => "CORUM".to_owned(),
         K::Louve => "Louve Invest".to_owned(),
@@ -304,12 +306,13 @@ pub async fn delete_account_with_impact(
             break (tx, account, links, connection);
         };
     let locked = match connection.as_ref().map(|c| c.kind) {
+        Some(ConnectionKind::Comdirect) => Some(LockedConnection::Comdirect),
         Some(ConnectionKind::Corum) => Some(LockedConnection::Corum),
         Some(ConnectionKind::Louve) => Some(LockedConnection::Louve),
         _ => None,
     };
     if let Some(locked) = locked {
-        // Serialize with a running CORUM or Louve sync, then read its links again.
+        // Serialize with a running sync, then read linked accounts again.
         state
             .ledger
             .connection_locks

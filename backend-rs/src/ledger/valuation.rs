@@ -187,6 +187,9 @@ pub fn read_needs_for_batch(accounts: &[Account], batch: &ValuationBatch) -> Pri
         }
         let crypto = account.account_type == AccountType::Crypto;
         for h in lines {
+            if comdirect_unquoted(account, h) {
+                continue;
+            }
             match (crypto, h.isin.as_deref()) {
                 (false, Some(isin)) => {
                     needs.isin(Some(isin));
@@ -719,9 +722,20 @@ pub fn tickers_of(holdings: &[AccountHolding]) -> BTreeSet<String> {
         .collect()
 }
 
+// A nominal quantity is not a share count. A WKN or synthetic provider key is not a ticker.
+fn comdirect_unquoted(account: &Account, holding: &AccountHolding) -> bool {
+    providers::is_comdirect_depot(account)
+        && holding
+            .ticker
+            .starts_with(providers::COMDIRECT_UNQUOTED_PREFIX)
+}
+
 /// The primary key a line's quote is read under in [`quotes_for`]: its ISIN when it has one,
 /// else its upper-cased ticker. None for a line with neither. A crypto account keeps its tickers.
 pub fn price_key(account: &Account, holding: &AccountHolding) -> Option<String> {
+    if comdirect_unquoted(account, holding) {
+        return None;
+    }
     if account.account_type != AccountType::Crypto
         && let Some(isin) = &holding.isin
     {
@@ -760,6 +774,9 @@ pub async fn quotes_for(
     let mut tickers = BTreeSet::new();
     let mut isins = BTreeSet::new();
     for h in holdings {
+        if comdirect_unquoted(account, h) {
+            continue;
+        }
         match (crypto, &h.isin) {
             (false, Some(isin)) => isins.insert(isin.clone()),
             _ if !java_is_blank(&h.ticker) => tickers.insert(h.ticker.to_uppercase()),

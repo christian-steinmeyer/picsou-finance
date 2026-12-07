@@ -131,7 +131,7 @@ async fn member_id(app: &TestApp) -> i64 {
 }
 
 #[tokio::test]
-async fn resync_scheduled_runs_canonical_order_and_skips_degiro() {
+async fn resync_scheduled_runs_canonical_order_and_skips_manual_brokers() {
     let app = TestApp::with_admin().await;
     let sidecars = Arc::new(RecordingSidecars::new());
     app.state.sync.set_sidecars(sidecars.clone());
@@ -141,7 +141,7 @@ async fn resync_scheduled_runs_canonical_order_and_skips_degiro() {
 
     let sources: Vec<&str> = results.iter().map(|r| r.source.as_str()).collect();
     assert_eq!(sources, CANONICAL_ORDER);
-    assert_eq!(results.len(), 23);
+    assert_eq!(results.len(), 24);
 
     // Revolut precedes Enable Banking; Louve is last; DEGIRO is skipped without calling its hook.
     assert_eq!(results[0].source, "revolut");
@@ -150,7 +150,9 @@ async fn resync_scheduled_runs_canonical_order_and_skips_degiro() {
     assert_eq!(results[15].source, "degiro");
     assert_eq!(results[15].status, SyncStatus::Skipped);
     assert_eq!(results[15].message, "Unattended DEGIRO sync is disabled");
-    assert_eq!(results[22].source, "louve");
+    assert_eq!(results[16].source, "comdirect");
+    assert_eq!(results[16].status, SyncStatus::Skipped);
+    assert_eq!(results[23].source, "louve");
 
     assert!(
         !sidecars.calls().contains(&"degiro"),

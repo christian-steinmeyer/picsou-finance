@@ -36,6 +36,7 @@ const BROKER_SOURCES: &[&str] = &[
     "amex",
     "ibkr",
     "degiro",
+    crate::connectors::comdirect::SOURCE,
 ];
 const EXCHANGE_SOURCES: &[&str] = &["crypto-exchanges"];
 const WALLET_SOURCES: &[&str] = &["wallets"];
@@ -45,7 +46,7 @@ pub fn specs() -> Vec<ToolSpec> {
         ToolSpec {
             name: "trigger_full_sync",
             description: concat!(
-                "Refresh every existing connector for the authenticated member, in the same order as the 08:00 scheduler. DEGIRO is included because this call is user-initiated. Does not connect a new source. BoursoBank, Crédit Mutuel / CIC Épargne Salariale and CORUM (when the member chose to remember the credentials) log in again with their stored credentials when the session has expired; no source completes a new second factor. Returns one status line per source; a failure or a source that needs reauthentication is named, not hidden. ",
+                "Refresh every existing connector for the authenticated member, in the same order as the 08:00 scheduler. DEGIRO and comdirect are included because this call is user-initiated. Does not connect a new source. BoursoBank, Crédit Mutuel / CIC Épargne Salariale and CORUM (when the member chose to remember the credentials) log in again with their stored credentials when the session has expired; no source completes a new second factor. Returns one status line per source; a failure or a source that needs reauthentication is named, not hidden. ",
                 " Cooldown is shared by all MCP trigger tools for this member: one sync every 15 minutes, and four per day."
             ),
             scope: "sync:trigger",

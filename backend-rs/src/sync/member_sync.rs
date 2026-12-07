@@ -32,6 +32,7 @@ pub const CANONICAL_ORDER: &[&str] = &[
     "wallets",
     "finary",
     "degiro",
+    crate::connectors::comdirect::SOURCE,
     "cmes",
     "cic",
     "corum",
@@ -73,11 +74,15 @@ impl SidecarSources for NoSidecarSessions {
 pub async fn resync_scheduled(state: &AppState, member_id: i64) -> Vec<SourceSyncResult> {
     let mut results = Vec::with_capacity(CANONICAL_ORDER.len());
     for &source in CANONICAL_ORDER {
-        if source == "degiro" {
+        if matches!(source, "degiro" | crate::connectors::comdirect::SOURCE) {
             results.push(result(
                 source,
                 SyncStatus::Skipped,
-                "Unattended DEGIRO sync is disabled",
+                if source == "degiro" {
+                    "Unattended DEGIRO sync is disabled"
+                } else {
+                    "comdirect requires interactive authorization"
+                },
             ));
         } else {
             results.push(execute_source(state, source, member_id).await);
@@ -133,6 +138,9 @@ async fn run_source(state: &AppState, source: &'static str, member_id: i64) -> S
     match source {
         "enable-banking" => enable_banking::resync_all_reporting(state, member_id).await,
         "enable-banking-retry" => enable_banking::retry_failed_reporting(state, member_id).await,
+        crate::connectors::comdirect::SOURCE => {
+            crate::connectors::comdirect::user_sync_reporting(state, member_id).await
+        }
         "ibkr" => ibkr::resync_reporting(state, member_id).await,
         simplefin::SOURCE => simplefin::resync_reporting(state, member_id).await,
         wise::SOURCE => wise::resync_reporting(state, member_id).await,

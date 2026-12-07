@@ -11,6 +11,7 @@ pub mod bpce;
 pub mod caisse_epargne;
 pub mod cic;
 pub mod cmes;
+pub mod comdirect;
 pub mod corum;
 pub mod degiro;
 pub mod fortuneo;
@@ -45,6 +46,7 @@ pub fn register(routes: &mut Routes) {
     caisse_epargne::register(routes);
     cic::register(routes);
     cmes::register(routes);
+    comdirect::register(routes);
     corum::register(routes);
     degiro::register(routes);
     fortuneo::register(routes);
@@ -60,6 +62,7 @@ pub struct Connectors {
     bases: HashMap<&'static str, String>,
     api_key: Option<String>,
     pub jobs: Jobs,
+    pub comdirect: comdirect::Runtime,
     pub seams: Seams,
     /// CMES and CIC logins waiting for their second factor.
     pub cmes_logins: PendingLogins,
@@ -89,6 +92,7 @@ impl Connectors {
             bases,
             api_key: config.sidecar_api_key.clone(),
             jobs: Jobs::default(),
+            comdirect: comdirect::Runtime::new()?,
             seams: Seams::new(db),
             cmes_logins: PendingLogins::default(),
             cic_logins: PendingLogins::default(),

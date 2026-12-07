@@ -57,6 +57,25 @@ pub async fn describe(state: &AppState, member_id: i64) -> String {
     push_reader(&mut lines, "wallets", wallets(state, member_id).await);
     push_reader(&mut lines, "finary", finary(state, member_id).await);
     push_reader(&mut lines, "degiro", degiro(state, member_id).await);
+    let source = crate::connectors::comdirect::SOURCE;
+    let summary = crate::connectors::comdirect::get_status(state, member_id)
+        .await
+        .map(|status| {
+            let (label, reauth) = match status.status {
+                "REAUTH_REQUIRED" => ("NEEDS_REAUTH", true),
+                "ACTIVE" if status.last_error.is_some() => ("FAILED", false),
+                "ACTIVE" => ("CONNECTED", false),
+                _ => ("NOT_CONNECTED", false),
+            };
+            vec![line(
+                source,
+                label,
+                status.last_synced_at,
+                reauth,
+                status.last_error.as_deref(),
+            )]
+        });
+    push_reader(&mut lines, source, summary);
     lines.join("\n")
 }
 

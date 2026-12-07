@@ -209,7 +209,7 @@ impl YahooFinance {
         if CRYPTO_TICKERS.contains(&upper.as_str()) {
             return false;
         }
-        if providers::is_fund_code(&upper) {
+        if providers::is_unquoted_instrument(&upper) {
             return false;
         }
         if upper.chars().count() == 12 && ISIN_SHAPE.is_match(&upper) {

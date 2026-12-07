@@ -75,7 +75,9 @@ pub async fn refresh_stale(state: &AppState, tickers: &[String], limit: usize) -
     let mut wanted: Vec<String> = Vec::new();
     for ticker in tickers {
         let upper = ticker.to_uppercase();
-        if !metals::supports(&upper) && !providers::is_fund_code(&upper) && !wanted.contains(&upper)
+        if !metals::supports(&upper)
+            && !providers::is_unquoted_instrument(&upper)
+            && !wanted.contains(&upper)
         {
             wanted.push(upper);
         }

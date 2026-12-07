@@ -207,6 +207,27 @@ pub async fn find_first_by_iban_member_and_providers<'e>(
     .await
 }
 
+/// A visibility change writes only its flag so a concurrent provider refresh keeps its values.
+pub async fn set_hidden<'e>(
+    db: impl DbExec<'e>,
+    id: i64,
+    member_id: i64,
+    hidden: bool,
+    now: DateTime<Utc>,
+) -> AppResult<Account> {
+    crate::db::query_as(&format!(
+        "UPDATE account SET hidden = $3, updated_at = $4 \
+         WHERE id = $1 AND member_id = $2 AND deleted_at IS NULL RETURNING {ACCOUNT_RETURNING}"
+    ))
+    .bind(id)
+    .bind(member_id)
+    .bind(hidden)
+    .bind(now)
+    .fetch_optional(db)
+    .await?
+    .ok_or_else(|| AppError::NotFound("Account not found".into()))
+}
+
 /// Whether the member deleted an account with this external id: a sync must not resurrect it.
 pub async fn exists_soft_deleted_by_external_id<'e>(
     db: impl DbExec<'e>,

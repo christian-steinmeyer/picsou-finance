@@ -199,6 +199,7 @@ pub struct TestAppBuilder {
     env: Env,
     seed_admin: bool,
     force_postgres: bool,
+    comdirect_mock: Option<String>,
 }
 
 impl TestAppBuilder {
@@ -217,6 +218,12 @@ impl TestAppBuilder {
     /// `export_pg_to_sqlite`).
     pub fn postgres(mut self) -> Self {
         self.force_postgres = true;
+        self
+    }
+
+    /// Routes the comdirect connector to a loopback Wiremock server for this test instance.
+    pub fn comdirect_mock(mut self, origin: String) -> Self {
+        self.comdirect_mock = Some(origin);
         self
     }
 
@@ -272,6 +279,9 @@ impl TestAppBuilder {
         let state = crate::start(config, clock.clone())
             .await
             .expect("app start");
+        if let Some(origin) = self.comdirect_mock {
+            state.connectors.comdirect.set_test_origin(&origin);
+        }
         let base_url = format!("http://{bound_addr}");
         let router = crate::app(state.clone());
         let (stop, stopped) = tokio::sync::oneshot::channel::<()>();
@@ -332,6 +342,7 @@ impl TestApp {
             ]),
             seed_admin: false,
             force_postgres: false,
+            comdirect_mock: None,
         }
     }
 

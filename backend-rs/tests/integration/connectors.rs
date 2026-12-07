@@ -12,6 +12,7 @@ mod bourso;
 mod caisse_epargne;
 mod cic;
 mod cmes;
+mod comdirect;
 mod corum;
 mod degiro;
 mod fortuneo;

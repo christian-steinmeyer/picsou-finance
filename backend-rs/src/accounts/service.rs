@@ -780,13 +780,9 @@ pub async fn set_hidden(
     Path(id): Path<i64>,
     Json(req): Json<VisibilityRequest>,
 ) -> AppResult<axum::Json<AccountResponse>> {
-    let mut tx = state.db.begin().await?;
-    let mut account =
-        super::scale::fixed(accounts::get_or_throw(&mut tx, id, auth.member_id).await?);
-    account.hidden = req.hidden;
-    let saved = accounts::update(&mut tx, &account, state.clock.now()).await?;
-    account.updated_at = saved.updated_at;
-    tx.commit().await?;
+    let account = super::scale::fixed(
+        accounts::set_hidden(&state.db, id, auth.member_id, req.hidden, state.clock.now()).await?,
+    );
     let response = to_response(
         &mut state.db.pool_handle(),
         &*state.ledger.prices,

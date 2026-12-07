@@ -473,6 +473,7 @@ pub async fn get_intraday(
     let mut holdings_invested: HashMap<i64, Decimal> = HashMap::new();
     let mut cash: HashMap<i64, Decimal> = HashMap::new();
     let mut bank_balance: HashMap<i64, Decimal> = HashMap::new();
+    let mut depot_totals = HashMap::new();
     let mut per_live_balance: HashMap<i64, Decimal> = HashMap::new();
     let mut per_live_invested: HashMap<i64, Decimal> = HashMap::new();
     let mut all_series: BTreeSet<(String, bool)> = BTreeSet::new();
@@ -508,6 +509,15 @@ pub async fn get_intraday(
             holdings_invested.insert(id, Decimal::ZERO);
             continue;
         }
+        if providers::is_comdirect_depot(account)
+            && lines.iter().any(|h| h.provider_value_eur.is_none())
+        {
+            // The complete depot valuation covers lines the provider did not value separately.
+            // There is no hourly series for that missing value.
+            let value = valuation::valuation_from_batch(prices, account, &batch, today).await;
+            depot_totals.insert(id, value);
+            continue;
+        }
         let crypto = account.account_type == AccountType::Crypto;
         let never_market_priced = providers::is_never_market_priced(account);
         let by_isin = !crypto && !never_market_priced && lines.iter().any(|h| h.isin.is_some());
@@ -525,7 +535,8 @@ pub async fn get_intraday(
             // flat at the value the daily chart gives them now (the ISIN quote or the bank's
             // value; always the provider value for never-market-priced accounts).
             let isin_line = !crypto && h.isin.is_some();
-            let flat_line = isin_line || never_market_priced;
+            let flat_line =
+                isin_line || never_market_priced || valuation::price_key(account, h).is_none();
             let series = (!flat_line).then(|| (h.ticker.to_uppercase(), crypto));
             let flat_value_eur = flat_line
                 .then(|| valuation::value_holding(account, h, &quotes).current_value_eur)
@@ -636,6 +647,11 @@ pub async fn get_intraday(
                 continue;
             }
             observed = true;
+            if let Some(value) = depot_totals.get(&id) {
+                agg_total = add(agg_total, weigh(value.live_eur, &shares, id));
+                agg_invested = add(agg_invested, weigh(value.invested_eur, &shares, id));
+                continue;
+            }
             let lines = account_holdings
                 .get(&id)
                 .map(Vec::as_slice)
@@ -769,7 +785,12 @@ pub async fn get_pnl(
         }
         // A never-market-priced line has no move of its own, like an unmatched one.
         if !per && !providers::is_never_market_priced(account) {
-            range_holdings.extend(lines.iter().map(|h| (account, h)));
+            range_holdings.extend(
+                lines
+                    .iter()
+                    .filter(|h| valuation::price_key(account, h).is_some())
+                    .map(|h| (account, h)),
+            );
         }
     }
     let pnl = sub(live_value, live_invested);
