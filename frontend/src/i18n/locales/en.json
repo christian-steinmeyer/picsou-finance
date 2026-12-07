@@ -1386,6 +1386,7 @@
       "revolut": "Phone + passcode, on-demand sync",
       "bourso": "Current accounts, savings, PEA and securities accounts held at BoursoBank",
       "bourseDirect": "Sync your PEA and securities accounts",
+      "comdirect": "Sync your comdirect securities holdings",
       "degiro": "Sync your DEGIRO securities account",
       "ibkr": "Sync your Interactive Brokers account via Flex Query",
       "simplefin": "Import bank accounts with a SimpleFIN setup token",
@@ -2065,6 +2066,49 @@
         "cancel": "Cancel",
         "validate": "Validate",
         "countdownLabel": "Time left:"
+      }
+    },
+    "comdirect": {
+      "title": "comdirect",
+      "description": "Import securities holdings. Settlement cash stays with your bank connection.",
+      "active": "Authorized",
+      "expired": "Authorization expired",
+      "disconnected": "Disconnected",
+      "lastSync": "Last successful sync {{date}}",
+      "chooseDepots": "Choose depots",
+      "selectionHint": "Previously imported depots keep their history if you deselect them. They stop receiving updates.",
+      "noDepots": "comdirect found no securities depots.",
+      "depot": "Depot {{number}}",
+      "importDepots": "Import selected depots",
+      "code": "TAN code",
+      "confirm": "Confirm authorization",
+      "photoAlt": "Scan this photoTAN graphic with your comdirect app",
+      "refresh": "Refresh holdings",
+      "changeDepots": "Change selected depots",
+      "disconnect": "Disconnect",
+      "credentialsHint": "Create a REST API client in your comdirect account and enter its credentials with your online banking access number and PIN.",
+      "registration": "Open comdirect API registration",
+      "clientId": "Client ID",
+      "clientSecret": "Client secret",
+      "accessNumber": "Access number",
+      "pin": "Online banking PIN",
+      "reauthorize": "Reauthorize",
+      "connect": "Connect",
+      "tan": {
+        "P_TAN_PUSH": "Approve the request in your comdirect photoTAN app, then confirm here.",
+        "P_TAN": "Scan the graphic with your photoTAN app or reader and enter the TAN.",
+        "M_TAN": "Enter the TAN comdirect sent to your phone."
+      },
+      "errors": {
+        "invalidCredentials": "Check your API credentials, access number and online banking PIN.",
+        "expired": "Authorize again to refresh your depots.",
+        "tanRejected": "comdirect did not accept the authorization. Check the TAN or app approval before starting again.",
+        "unsupportedTan": "This comdirect TAN method is unsupported.",
+        "rateLimited": "Too many requests. Wait before trying again.",
+        "incomplete": "Picsou could not verify or value the full portfolio. Your last import was kept.",
+        "selectionChanged": "The connection or selection changed. Start authorization again.",
+        "unavailable": "comdirect is temporarily unavailable.",
+        "unexpected": "The comdirect request could not be completed."
       }
     },
     "degiro": {

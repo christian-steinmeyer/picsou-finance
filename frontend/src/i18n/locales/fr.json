@@ -1386,6 +1386,7 @@
       "revolut": "Synchronisez vos comptes Revolut par téléphone avec validation sur votre mobile.",
       "bourso": "Synchronisez vos comptes courants, livrets, PEA et comptes-titres BoursoBank.",
       "bourseDirect": "Synchronisez vos portefeuilles PEA et compte-titres Bourse Direct.",
+      "comdirect": "Synchronisez les titres de vos comptes comdirect.",
       "degiro": "Synchronisez votre compte-titres et vos positions DEGIRO.",
       "ibkr": "Synchronisez votre compte Interactive Brokers via Flex Query.",
       "simplefin": "Importez vos comptes bancaires à l'aide d'un jeton SimpleFIN.",
@@ -2065,6 +2066,49 @@
         "cancel": "Annuler",
         "validate": "Valider",
         "countdownLabel": "Temps restant :"
+      }
+    },
+    "comdirect": {
+      "title": "comdirect",
+      "description": "Importez vos positions en titres. Le compte de règlement reste associé à votre connexion bancaire.",
+      "active": "Autorisé",
+      "expired": "Autorisation expirée",
+      "disconnected": "Déconnecté",
+      "lastSync": "Dernière synchronisation réussie le {{date}}",
+      "chooseDepots": "Choisir les comptes-titres",
+      "selectionHint": "Les comptes désélectionnés conservent leur historique et ne sont plus actualisés.",
+      "noDepots": "comdirect n’a trouvé aucun compte-titres.",
+      "depot": "Compte-titres {{number}}",
+      "importDepots": "Importer les comptes sélectionnés",
+      "code": "Code TAN",
+      "confirm": "Confirmer l’autorisation",
+      "photoAlt": "Scannez ce graphique photoTAN avec votre application comdirect",
+      "refresh": "Actualiser les positions",
+      "changeDepots": "Modifier les comptes sélectionnés",
+      "disconnect": "Déconnecter",
+      "credentialsHint": "Créez un client API REST dans votre compte comdirect. Saisissez ses identifiants avec votre numéro d’accès et votre code PIN bancaire.",
+      "registration": "Ouvrir l’inscription à l’API comdirect",
+      "clientId": "Identifiant client",
+      "clientSecret": "Secret client",
+      "accessNumber": "Numéro d’accès",
+      "pin": "Code PIN bancaire",
+      "reauthorize": "Autoriser à nouveau",
+      "connect": "Connecter",
+      "tan": {
+        "P_TAN_PUSH": "Validez la demande dans l’application photoTAN comdirect, puis confirmez ici.",
+        "P_TAN": "Scannez le graphique avec votre application ou lecteur photoTAN et saisissez le code TAN.",
+        "M_TAN": "Saisissez le code TAN envoyé par comdirect sur votre téléphone."
+      },
+      "errors": {
+        "invalidCredentials": "Vérifiez les identifiants API, votre numéro d’accès et votre code PIN bancaire.",
+        "expired": "Autorisez à nouveau la connexion pour actualiser vos comptes-titres.",
+        "tanRejected": "comdirect a refusé l’autorisation. Vérifiez le code TAN ou la validation dans l’application avant de recommencer.",
+        "unsupportedTan": "Cette méthode TAN comdirect n’est pas prise en charge.",
+        "rateLimited": "Trop de demandes. Patientez avant de réessayer.",
+        "incomplete": "Picsou n’a pas pu vérifier ou valoriser tout le portefeuille. Le dernier import est conservé.",
+        "selectionChanged": "La connexion ou la sélection a changé. Relancez l’autorisation.",
+        "unavailable": "comdirect est temporairement indisponible.",
+        "unexpected": "La demande comdirect n’a pas pu aboutir."
       }
     },
     "degiro": {

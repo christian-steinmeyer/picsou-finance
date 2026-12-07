@@ -12,6 +12,7 @@ import {
   finaryApi,
   amexApi,
   revolutApi,
+  comdirectApi,
   degiroApi,
   ibkrApi,
   simplefinApi,
@@ -442,6 +443,42 @@ export function useForgetRevolut() {
 // ---------------------------------------------------------------------------
 // DEGIRO
 // ---------------------------------------------------------------------------
+
+export function useComdirectStatus() {
+  return useQuery({
+    queryKey: syncKeys.comdirect(),
+    queryFn: comdirectApi.status,
+    refetchInterval: (query) => query.state.data?.status === 'ACTIVE' ? 20_000 : false,
+  })
+}
+
+export function useComdirectAuthorization() {
+  // Avoid putting secrets or TAN challenge responses into the mutation cache.
+  return { initiate: comdirectApi.initiate, complete: comdirectApi.complete }
+}
+
+export function useSelectComdirectDepots() {
+  return useInvalidatingMutation({
+    mutationFn: comdirectApi.select,
+    invalidates: [syncKeys.comdirect(), ...ACCOUNT_VIEWS],
+    writesTo: syncKeys.comdirect(),
+  })
+}
+
+export function useSyncComdirect() {
+  return useInvalidatingMutation({
+    mutationFn: comdirectApi.sync,
+    when: 'settled',
+    invalidates: [syncKeys.comdirect(), ...ACCOUNT_VIEWS],
+  })
+}
+
+export function useDisconnectComdirect() {
+  return useInvalidatingMutation({
+    mutationFn: comdirectApi.disconnect,
+    invalidates: [syncKeys.comdirect()],
+  })
+}
 
 export function useDegiroSessionStatus() {
   return useQuery({

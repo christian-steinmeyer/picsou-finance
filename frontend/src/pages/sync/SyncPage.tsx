@@ -34,6 +34,7 @@ const FinaryTab = lazyWithRetry(() => import('./FinaryTab').then((m) => ({ defau
 const HomeBankTab = lazyWithRetry(() => import('./HomeBankTab').then((m) => ({ default: m.HomeBankTab })))
 const BourseDirectTab = lazyWithRetry(() => import('./BourseDirectTab').then((m) => ({ default: m.BourseDirectTab })))
 const AccountsVisibilityTab = lazyWithRetry(() => import('./AccountsVisibilityTab').then((m) => ({ default: m.AccountsVisibilityTab })))
+const ComdirectTab = lazyWithRetry(() => import('@/components/sync/ComdirectPanel').then((m) => ({ default: m.ComdirectPanel })))
 const DegiroTab = lazyWithRetry(() => import('./DegiroTab').then((m) => ({ default: m.DegiroTab })))
 const AmundiTab = lazyWithRetry(() => import('./AmundiTab').then((m) => ({ default: m.AmundiTab })))
 const CmesTab = lazyWithRetry(() => import('./CmesTab').then((m) => ({ default: m.CmesTab })))
@@ -126,6 +127,7 @@ export function SyncPage() {
       case 'lbp': return <LbpTab />
       case 'bnp': return <BnpTab />
       case 'bourse-direct': return <BourseDirectTab />
+      case 'comdirect': return <ComdirectTab />
       case 'degiro': return <DegiroTab />
       case 'ibkr': return <IbkrTab />
       case 'simplefin': return <SimplefinTab />

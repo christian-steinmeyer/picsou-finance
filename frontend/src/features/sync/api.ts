@@ -48,6 +48,10 @@ import type {
   SyncProgress,
   BourseDirectSessionStatus,
   BourseDirectAuthInitResponse,
+  ComdirectCredentials,
+  ComdirectDepotSelection,
+  ComdirectStatus,
+  ComdirectTanChallenge,
   DegiroSessionStatus,
   DegiroAuthInitResponse,
   AmundiSessionStatus,
@@ -457,6 +461,18 @@ export const revolutApi = {
 }
 
 // --- DEGIRO ---
+
+export const comdirectApi = {
+  status: () => api.get<ComdirectStatus>('/comdirect/status').then(r => r.data),
+  initiate: (credentials: ComdirectCredentials) =>
+    api.post<ComdirectTanChallenge>('/comdirect/auth/initiate', credentials).then(r => r.data),
+  complete: (attemptId: string, code?: string) =>
+    api.post<ComdirectDepotSelection>('/comdirect/auth/complete', { attemptId, code }).then(r => r.data),
+  select: ({ attemptId, depotIds }: { attemptId: string; depotIds: string[] }) =>
+    api.post<ComdirectStatus>('/comdirect/depots', { attemptId, depotIds }).then(r => r.data),
+  sync: () => api.post<ComdirectStatus>('/comdirect/sync').then(r => r.data),
+  disconnect: () => api.delete('/comdirect/session'),
+}
 
 export const degiroApi = {
   initiateAuth: (username: string, password: string) =>

@@ -1065,6 +1065,7 @@
       "tr": "Trade Republic",
       "bourso": "Cuentas corrientes, ahorro, PEA y cuentas de valores en BoursoBank",
       "bourseDirect": "Sincronizar tus cuentas PEA y de valores",
+      "comdirect": "Sincroniza tus posiciones de valores de comdirect",
       "degiro": "Sincronizar tu cuenta de valores DEGIRO",
       "ibkr": "Sincroniza tu cuenta de Interactive Brokers mediante Flex Query",
       "simplefin": "Importa cuentas bancarias con un token de SimpleFIN",
@@ -1702,6 +1703,49 @@
         "cancel": "Cancelar",
         "validate": "Validar",
         "countdownLabel": "Tiempo restante:"
+      }
+    },
+    "comdirect": {
+      "title": "comdirect",
+      "description": "Importa tus posiciones de valores. La cuenta de liquidación sigue vinculada a tu conexión bancaria.",
+      "active": "Autorizado",
+      "expired": "Autorización caducada",
+      "disconnected": "Desconectado",
+      "lastSync": "Última sincronización correcta el {{date}}",
+      "chooseDepots": "Elegir cuentas de valores",
+      "selectionHint": "Las cuentas que desmarques conservan su historial y dejan de actualizarse.",
+      "noDepots": "comdirect no encontró cuentas de valores.",
+      "depot": "Cuenta de valores {{number}}",
+      "importDepots": "Importar cuentas seleccionadas",
+      "code": "Código TAN",
+      "confirm": "Confirmar autorización",
+      "photoAlt": "Escanea esta imagen photoTAN con tu aplicación de comdirect",
+      "refresh": "Actualizar posiciones",
+      "changeDepots": "Cambiar cuentas seleccionadas",
+      "disconnect": "Desconectar",
+      "credentialsHint": "Crea un cliente de API REST en tu cuenta de comdirect. Introduce sus credenciales junto con tu número de acceso y PIN bancario.",
+      "registration": "Abrir el registro de la API de comdirect",
+      "clientId": "ID de cliente",
+      "clientSecret": "Secreto del cliente",
+      "accessNumber": "Número de acceso",
+      "pin": "PIN de banca en línea",
+      "reauthorize": "Volver a autorizar",
+      "connect": "Conectar",
+      "tan": {
+        "P_TAN_PUSH": "Aprueba la solicitud en la aplicación photoTAN de comdirect y confirma aquí.",
+        "P_TAN": "Escanea la imagen con tu aplicación o lector photoTAN e introduce el TAN.",
+        "M_TAN": "Introduce el TAN que comdirect ha enviado a tu teléfono."
+      },
+      "errors": {
+        "invalidCredentials": "Comprueba las credenciales de la API, el número de acceso y el PIN bancario.",
+        "expired": "Vuelve a autorizar la conexión para actualizar tus cuentas de valores.",
+        "tanRejected": "comdirect no aceptó la autorización. Comprueba el TAN o la aprobación en la aplicación antes de volver a empezar.",
+        "unsupportedTan": "Este método TAN de comdirect no está disponible.",
+        "rateLimited": "Demasiadas solicitudes. Espera antes de volver a intentarlo.",
+        "incomplete": "Picsou no pudo verificar o valorar toda la cartera. Se conservó la última importación.",
+        "selectionChanged": "La conexión o la selección ha cambiado. Inicia de nuevo la autorización.",
+        "unavailable": "comdirect no está disponible temporalmente.",
+        "unexpected": "No se pudo completar la solicitud a comdirect."
       }
     },
     "degiro": {

@@ -312,6 +312,7 @@ and the [ADR](./decisions/2026-11-04-sso-login-alongside-passwords.md).
 | La Banque Postale | Current account and livrets (Livret A, LDDS, LEP) via internal Chromium login sidecar, on demand | `LBP_AUTH_URL` |
 | BNP Paribas / Hello bank! | Current accounts, savings, PEA/CTO, life insurance, PER and loans, and transaction history via internal Camoufox sidecar (`bnp-auth`); customer number, keypad clicked in the member's browser, then app approval or SMS code, on demand | `BNP_AUTH_URL` |
 | Natixis Interépargne | PEE and PER employee-savings plans and their operations history via internal Python sidecar (`natixis-auth`); SMS, voice or e-mail code once, then the refresh token | `NATIXIS_AUTH_URL` |
+| comdirect | Securities depot holdings via the official HTTPS API, manual Session-TAN authorization | [Setup](./features/comdirect-sync.md) |
 | DEGIRO | Compte-titres sync via internal Python sidecar (`degiro-auth` in `docker/docker-compose.yml`) | `DEGIRO_AUTH_URL` |
 | Binance | Crypto exchange balances | Via CryptoExchangePort |
 | Meria | Crypto exchange balances (wallets + staking + lending) | Via CryptoExchangePort |

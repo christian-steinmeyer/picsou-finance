@@ -1805,6 +1805,9 @@ handlers.set(key('POST', '/amex/webview/cancel/:processId'), () => ({
 handlers.set(key('GET', '/corum/status'), () => demoIdleSidecar)
 handlers.set(key('GET', '/sofidy/status'), () => demoIdleSidecar)
 handlers.set(key('GET', '/louve/status'), () => ({ connected: false, status: null, lastSyncedAt: null }))
+handlers.set(key('GET', '/comdirect/status'), () => ({
+  status: 'DISCONNECTED', expiresAt: null, lastSyncedAt: null, lastError: null,
+}))
 handlers.set(key('GET', '/degiro/status'), () => ({ isActive: false, status: null, lastSyncedAt: null }))
 handlers.set(key('GET', '/finary/status'), () => ({
   connected: false, sessionId: null, status: null, lastSyncedAt: null, maskedEmail: null,

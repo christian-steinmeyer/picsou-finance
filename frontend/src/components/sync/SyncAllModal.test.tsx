@@ -67,6 +67,8 @@ function mockStatusEndpoints(exchanges: unknown[] = []) {
         return Promise.resolve({ data: amundiStatus })
       case '/bourse-direct/status':
         return Promise.resolve({ data: { isActive: false, syncStatus: 'IDLE', lastSyncError: null, expiresAt: null, lastSyncStartedAt: null, lastSyncCompletedAt: null } })
+      case '/comdirect/status':
+        return Promise.resolve({ data: { status: 'DISCONNECTED', expiresAt: null, lastSyncedAt: null, lastError: null } })
       case '/degiro/status':
         return Promise.resolve({ data: { isActive: false, status: null, lastSyncedAt: null } })
       case '/ibkr/status':
@@ -444,6 +446,14 @@ describe('SyncAllModal session providers', () => {
     expect(screen.queryByText('Interactive Brokers')).not.toBeInTheDocument()
     expect(screen.queryByText('SimpleFIN')).not.toBeInTheDocument()
     expect(screen.queryByText('Wise Jars')).not.toBeInTheDocument()
+  })
+
+  it('keeps an Enable Banking comdirect checking account out of brokerage sync', async () => {
+    accountsFixture = [TR_ACCOUNT, { ...TR_ACCOUNT, id: 2, type: 'CHECKING', provider: 'comdirect' }]
+    renderModal()
+
+    expect(await screen.findByText('Trade Republic')).toBeInTheDocument()
+    expect(screen.queryByText('comdirect')).not.toBeInTheDocument()
   })
 
   it('lists SimpleFIN when connected and syncs through its endpoint', async () => {

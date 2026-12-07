@@ -61,6 +61,8 @@ import {
   useInitiateTrAuth,
   useReconnectTrAuth,
   useCompleteTrAuth,
+  useComdirectStatus,
+  useSyncComdirect,
   useDegiroSessionStatus,
   useSyncDegiro,
   useIbkrStatus,
@@ -109,7 +111,7 @@ type SyncConnection = {
   running?: boolean
   id: string
   providerType: 'bank' | 'exchange' | 'wallet' | 'tr' | 'finary' | 'bourso' | 'revolut'
-    | 'amundi' | 'fortuneo' | 'bourse-direct' | 'degiro' | 'ibkr' | 'simplefin' | 'wise'
+    | 'amundi' | 'fortuneo' | 'bourse-direct' | 'degiro' | 'comdirect' | 'ibkr' | 'simplefin' | 'wise'
     | 'amex' | 'corum' | 'sofidy' | 'louve' | 'caisse-epargne' | 'banque-populaire' | 'lbp' | 'bnp' | 'cmes' | 'natixis' | 'cic'
   name: string
   status: string
@@ -133,6 +135,7 @@ const ProviderIcon: Record<SyncConnection['providerType'], React.ComponentType<{
   amundi: PiggyBank,
   fortuneo: PiggyBank,
   'bourse-direct': ChartLineUp,
+  comdirect: ChartLineUp,
   degiro: ChartLineUp,
   ibkr: ChartLineUp,
   simplefin: Bank,
@@ -156,6 +159,7 @@ const REAUTH_TAB: Partial<Record<SyncConnection['providerType'], string>> = {
   fortuneo: 'fortuneo',
   bourso: 'bourso',
   'bourse-direct': 'bourse-direct',
+  comdirect: 'comdirect',
   degiro: 'degiro',
   ibkr: 'ibkr',
   simplefin: 'simplefin',
@@ -251,6 +255,7 @@ export function SyncAllModal({ open, onOpenChange, onActiveSyncChange }: SyncAll
   const { data: amundiStatus } = useProviderStatus("amundi")
   const { data: fortuneoStatus } = useProviderStatus("fortuneo")
   const { data: bourseDirectStatus } = useProviderStatus("bourseDirect")
+  const { data: comdirectStatus } = useComdirectStatus()
   const { data: degiroStatus } = useDegiroSessionStatus()
   const { data: ibkrStatus } = useIbkrStatus()
   const { data: simplefinStatus } = useSimplefinStatus()
@@ -347,6 +352,13 @@ export function SyncAllModal({ open, onOpenChange, onActiveSyncChange }: SyncAll
       running: isJobRunning(bourseDirectStatus?.syncStatus),
     },
     {
+      type: 'comdirect' as const, name: 'comdirect',
+      hasSession: comdirectStatus?.status === 'REAUTH_REQUIRED',
+      active: comdirectStatus?.status === 'ACTIVE', lastSyncedAt: comdirectStatus?.lastSyncedAt ?? null,
+      failed: Boolean(comdirectStatus?.lastError),
+      reauth: comdirectStatus?.status === 'REAUTH_REQUIRED',
+    },
+    {
       type: 'degiro' as const, name: 'DEGIRO', provider: 'DEGIRO',
       active: degiroStatus?.isActive ?? false, lastSyncedAt: degiroStatus?.lastSyncedAt ?? null,
       failed: degiroStatus?.status === 'FAILED',
@@ -426,7 +438,7 @@ export function SyncAllModal({ open, onOpenChange, onActiveSyncChange }: SyncAll
       running: isJobRunning(cicStatus?.syncStatus),
       canReconnect: cicStatus?.canReconnect === true,
     },
-  ], [cicStatus, cmesStatus, natixisStatus, amexStatus, corumStatus, sofidyStatus, louveStatus, amundiStatus, fortuneoStatus, boursoStatus, caisseEpargneStatus, banquePopulaireStatus, lbpStatus, bnpStatus, bourseDirectStatus, degiroStatus, ibkrStatus, simplefinStatus, wiseStatus])
+  ], [cicStatus, cmesStatus, natixisStatus, amexStatus, corumStatus, sofidyStatus, louveStatus, amundiStatus, fortuneoStatus, boursoStatus, caisseEpargneStatus, banquePopulaireStatus, lbpStatus, bnpStatus, bourseDirectStatus, comdirectStatus, degiroStatus, ibkrStatus, simplefinStatus, wiseStatus])
 
   const retryBankMutation     = useRetryBankSync()
   const reconnectBankMutation = useReconnectBankSync()
@@ -444,6 +456,7 @@ export function SyncAllModal({ open, onOpenChange, onActiveSyncChange }: SyncAll
   const syncAmundiMutation       = useProviderSync("amundi")
   const syncFortuneoMutation     = useProviderSync("fortuneo")
   const syncBourseDirectMutation = useProviderSync("bourseDirect")
+  const syncComdirectMutation    = useSyncComdirect()
   const syncDegiroMutation       = useSyncDegiro()
   const syncIbkrMutation         = useSyncIbkr()
   const syncSimplefinMutation    = useSyncSimplefin()
@@ -704,6 +717,9 @@ export function SyncAllModal({ open, onOpenChange, onActiveSyncChange }: SyncAll
       case 'bourse-direct':
         syncBourseDirectMutation.mutate(undefined, rowCallbacks(formatGeneric))
         break
+      case 'comdirect':
+        syncComdirectMutation.mutate(undefined, rowCallbacks(formatGeneric))
+        break
       case 'degiro':
         syncDegiroMutation.mutate(undefined, rowCallbacks(formatGeneric))
         break
@@ -776,6 +792,7 @@ export function SyncAllModal({ open, onOpenChange, onActiveSyncChange }: SyncAll
     syncAmundiMutation,
     syncFortuneoMutation,
     syncBourseDirectMutation,
+    syncComdirectMutation,
     syncDegiroMutation,
     syncIbkrMutation,
     syncSimplefinMutation,

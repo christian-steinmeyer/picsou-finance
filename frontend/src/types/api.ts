@@ -1521,6 +1521,32 @@ export interface BnpDeleteResponse {
   message: string
 }
 
+export interface ComdirectCredentials {
+  clientId: string
+  clientSecret: string
+  accessNumber: string
+  pin: string
+}
+
+export interface ComdirectTanChallenge {
+  attemptId: string
+  method: 'P_TAN_PUSH' | 'P_TAN' | 'M_TAN'
+  photoPng: string | null
+}
+
+export interface ComdirectDepotSelection {
+  attemptId: string
+  depots: { depotId: string; depotDisplayId: string }[]
+  selectedDepots: string[]
+}
+
+export interface ComdirectStatus {
+  status: 'DISCONNECTED' | 'ACTIVE' | 'REAUTH_REQUIRED'
+  expiresAt: string | null
+  lastSyncedAt: string | null
+  lastError: string | null
+}
+
 export type DegiroSessionStatusValue = 'ACTIVE' | 'REAUTH_REQUIRED' | 'FAILED'
 
 export interface DegiroSessionStatus {

@@ -1,0 +1,1 @@
+- Import comdirect securities depots through the official API with TAN authorization, depot selection, and manual refresh. Existing Enable Banking cash accounts can stay linked separately.

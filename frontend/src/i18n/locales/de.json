@@ -1065,6 +1065,7 @@
       "tr": "Trade Republic",
       "bourso": "Girokonten, Sparkonten, PEA und Wertpapierdepots bei BoursoBank",
       "bourseDirect": "PEA- und Wertpapierkonten synchronisieren",
+      "comdirect": "comdirect-Depotbestände synchronisieren",
       "degiro": "DEGIRO-Wertpapierkonto synchronisieren",
       "ibkr": "Synchronisieren Sie Ihr Interactive-Brokers-Konto per Flex Query",
       "simplefin": "Bankkonten mit einem SimpleFIN-Setup-Token importieren",
@@ -1702,6 +1703,49 @@
         "cancel": "Abbrechen",
         "validate": "Bestätigen",
         "countdownLabel": "Verbleibende Zeit:"
+      }
+    },
+    "comdirect": {
+      "title": "comdirect",
+      "description": "Importieren Sie Ihre Wertpapierbestände. Das Verrechnungskonto bleibt bei Ihrer Bankverbindung.",
+      "active": "Autorisiert",
+      "expired": "Autorisierung abgelaufen",
+      "disconnected": "Getrennt",
+      "lastSync": "Letzte erfolgreiche Synchronisierung {{date}}",
+      "chooseDepots": "Depots auswählen",
+      "selectionHint": "Abgewählte Depots behalten ihre Historie und werden nicht weiter aktualisiert.",
+      "noDepots": "comdirect hat keine Wertpapierdepots gefunden.",
+      "depot": "Depot {{number}}",
+      "importDepots": "Ausgewählte Depots importieren",
+      "code": "TAN",
+      "confirm": "Autorisierung bestätigen",
+      "photoAlt": "Diese photoTAN-Grafik mit Ihrer comdirect-App scannen",
+      "refresh": "Bestände aktualisieren",
+      "changeDepots": "Depotauswahl ändern",
+      "disconnect": "Verbindung trennen",
+      "credentialsHint": "Erstellen Sie in Ihrem comdirect-Konto einen REST-API-Client. Geben Sie seine Zugangsdaten zusammen mit Ihrer Zugangsnummer und PIN ein.",
+      "registration": "comdirect-API-Registrierung öffnen",
+      "clientId": "Client-ID",
+      "clientSecret": "Client-Geheimnis",
+      "accessNumber": "Zugangsnummer",
+      "pin": "Onlinebanking-PIN",
+      "reauthorize": "Erneut autorisieren",
+      "connect": "Verbinden",
+      "tan": {
+        "P_TAN_PUSH": "Geben Sie die Anfrage in der comdirect photoTAN-App frei und bestätigen Sie anschließend hier.",
+        "P_TAN": "Scannen Sie die Grafik mit Ihrer photoTAN-App oder Ihrem Lesegerät und geben Sie die TAN ein.",
+        "M_TAN": "Geben Sie die TAN ein, die comdirect an Ihr Telefon gesendet hat."
+      },
+      "errors": {
+        "invalidCredentials": "Prüfen Sie die API-Zugangsdaten, Zugangsnummer und Onlinebanking-PIN.",
+        "expired": "Autorisieren Sie die Verbindung erneut, um Ihre Depots zu aktualisieren.",
+        "tanRejected": "comdirect hat die Autorisierung abgelehnt. Prüfen Sie die TAN oder App-Freigabe, bevor Sie neu starten.",
+        "unsupportedTan": "Dieses TAN-Verfahren wird nicht unterstützt.",
+        "rateLimited": "Zu viele Anfragen. Warten Sie vor einem erneuten Versuch.",
+        "incomplete": "Picsou konnte das gesamte Depot nicht prüfen oder bewerten. Der letzte Import bleibt erhalten.",
+        "selectionChanged": "Die Verbindung oder Depotauswahl hat sich geändert. Starten Sie die Autorisierung erneut.",
+        "unavailable": "comdirect ist vorübergehend nicht verfügbar.",
+        "unexpected": "Die comdirect-Anfrage konnte nicht abgeschlossen werden."
       }
     },
     "degiro": {

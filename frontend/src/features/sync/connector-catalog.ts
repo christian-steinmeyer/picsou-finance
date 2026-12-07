@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import { Buildings, Eye, HouseLine, PencilSimpleLine } from '@phosphor-icons/react'
+import { Buildings, ChartLineUp, Eye, HouseLine, PencilSimpleLine } from '@phosphor-icons/react'
 import {
   ActualBudgetLogo,
   AmexLogo,
@@ -37,13 +37,13 @@ export const ADD_ACCOUNT_CATEGORIES: AddAccountCategory[] = ['all', 'banks', 'in
 
 export type SyncConnectorId =
   | 'banks' | 'bnp' | 'bourso' | 'fortuneo' | 'lbp' | 'caisse-epargne' | 'banque-populaire' | 'cic'
-  | 'revolut' | 'amex' | 'wise' | 'simplefin' | 'tr' | 'bourse-direct' | 'degiro' | 'ibkr' | 'amundi'
+  | 'revolut' | 'amex' | 'wise' | 'simplefin' | 'tr' | 'bourse-direct' | 'degiro' | 'comdirect' | 'ibkr' | 'amundi'
   | 'cmes' | 'natixis' | 'exchanges' | 'wallets' | 'corum' | 'sofidy' | 'louve' | 'finary' | 'actual'
   | 'homebank' | 'visibility'
 
 export type AddAccountSourceKey =
   | 'banks' | 'bnp' | 'bourso' | 'fortuneo' | 'lbp' | 'caisseEpargne' | 'banquePopulaire' | 'revolut'
-  | 'amex' | 'wise' | 'simplefin' | 'tr' | 'bourseDirect' | 'degiro' | 'ibkr' | 'amundi' | 'natixis'
+  | 'amex' | 'wise' | 'simplefin' | 'tr' | 'bourseDirect' | 'degiro' | 'comdirect' | 'ibkr' | 'amundi' | 'natixis'
   | 'corum' | 'sofidy' | 'louve' | 'exchanges' | 'wallets' | 'finary' | 'property' | 'manual'
 
 export interface ConnectorSearchable {
@@ -98,6 +98,7 @@ export const CONNECTOR_CATALOG: SyncConnectorEntry[] = [
 
   { id: 'tr', syncCategory: 'investing', labelKey: 'sync.tr.title', descKey: 'addAccount.desc.tr', icon: TradeRepublicLogo, keywords: 'trade republic etf', addAccount: { key: 'tr', category: 'investing' } },
   { id: 'bourse-direct', syncCategory: 'investing', labelKey: 'sync.bourseDirect.title', descKey: 'addAccount.desc.bourseDirect', icon: BourseDirectLogo, keywords: 'bourse direct pea cto', addAccount: { key: 'bourseDirect', category: 'investing' } },
+  { id: 'comdirect', syncCategory: 'investing', labelKey: 'sync.comdirect.title', descKey: 'addAccount.desc.comdirect', icon: ChartLineUp, keywords: 'comdirect depot brokerage wertpapiere', addAccount: { key: 'comdirect', category: 'investing' } },
   { id: 'degiro', syncCategory: 'investing', labelKey: 'sync.degiro.title', descKey: 'addAccount.desc.degiro', icon: DegiroLogo, keywords: 'degiro courtier', addAccount: { key: 'degiro', category: 'investing' } },
   { id: 'ibkr', syncCategory: 'investing', labelKey: 'sync.ibkr.title', descKey: 'addAccount.desc.ibkr', icon: IbkrLogo, keywords: 'ibkr interactive brokers flex', addAccount: { key: 'ibkr', category: 'investing' } },
   { id: 'amundi', syncCategory: 'investing', labelKey: 'sync.amundi.title', descKey: 'addAccount.desc.amundi', icon: AmundiLogo, keywords: 'amundi epargne salariale pee per', addAccount: { key: 'amundi', category: 'investing' } },
