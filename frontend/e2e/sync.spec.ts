@@ -24,6 +24,7 @@ test.describe('Sync page tabs', () => {
       'Banque Populaire',
       'Bourse Direct',
       'DEGIRO',
+      'comdirect',
       'Interactive Brokers',
       'SimpleFIN',
       'Wise Jars',
@@ -46,6 +47,14 @@ test.describe('Sync page tabs', () => {
       await expect(page.getByRole('tab', { name, exact: true })).toBeVisible()
     }
     await expect(page.getByRole('tab')).toHaveCount(providerNames.length)
+  })
+
+  test('opens the comdirect brokerage setup from the provider tab', async ({ page }) => {
+    await page.getByRole('tab', { name: 'comdirect', exact: true }).click()
+    await expect(page.getByLabel('Identifiant client', { exact: true })).toBeVisible()
+    await expect(page.getByLabel('Code PIN bancaire', { exact: true })).toHaveAttribute('type', 'password')
+    await expect(page.getByRole('link', { name: 'Ouvrir l’inscription à l’API comdirect' }))
+      .toHaveAttribute('href', 'https://www.comdirect.de/cms/kontakt-zugaenge-api.html')
   })
 
   test('should require a currency for QIF files and reset it for HomeBank backups', async ({ page }) => {
