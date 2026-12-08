@@ -17,7 +17,7 @@ Picsou imports the quantity, ISIN when supplied, currency, price and valuation, 
 
 Each successful refresh writes a daily snapshot. Earlier dates and account ownership and visibility are preserved. A refresh updates all selected depots together after they have all been retrieved and validated. Depot selection and manual refresh preserve the external account identity across reconnects. A missing depot, interrupted request or incomplete response cannot clear the last good holdings. Transaction history is outside this release.
 
-comdirect documents typical access-token validity of about ten minutes. The connector uses the actual expiry the bank returns and requires new authorization after that window. Daily scheduled sync skips comdirect. The bank documents a rotating refresh flow without stating the refresh-token lifespan. [REST API specification, sections 2–3 and 5](https://kunde.comdirect.de/cms/media/comdirect_REST_API_Dokumentation.pdf)
+comdirect documents typical access-token validity of about ten minutes. The connector uses the lifetime the bank advertises, capped at ten minutes with a five-second safety margin. Refreshing after that window requires new authorization. Daily scheduled sync skips comdirect. The bank documents a rotating refresh flow without stating the refresh-token lifespan. [REST API specification, sections 2–3 and 5](https://kunde.comdirect.de/cms/media/comdirect_REST_API_Dokumentation.pdf)
 
 ## Troubleshooting
 
