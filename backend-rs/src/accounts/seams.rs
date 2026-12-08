@@ -152,6 +152,7 @@ pub enum ConnectionKind {
     Ibkr,
     Simplefin,
     Wise,
+    Yomoni,
     Comdirect,
     Degiro,
     Corum,

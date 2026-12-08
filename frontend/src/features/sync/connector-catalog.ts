@@ -27,6 +27,7 @@ import {
   SofidyLogo,
   TradeRepublicLogo,
   WiseLogo,
+  YomoniLogo,
 } from '@/pages/setup/components/IntegrationLogos'
 
 export type SyncCategory = 'all' | 'banks' | 'investing' | 'cryptoAndWealth' | 'imports'
@@ -39,11 +40,11 @@ export type SyncConnectorId =
   | 'banks' | 'bnp' | 'bourso' | 'fortuneo' | 'lbp' | 'caisse-epargne' | 'banque-populaire' | 'cic'
   | 'revolut' | 'amex' | 'wise' | 'simplefin' | 'tr' | 'bourse-direct' | 'degiro' | 'comdirect' | 'ibkr' | 'amundi'
   | 'cmes' | 'natixis' | 'exchanges' | 'wallets' | 'corum' | 'sofidy' | 'louve' | 'finary' | 'actual'
-  | 'homebank' | 'visibility'
+  | 'homebank' | 'visibility' | 'yomoni'
 
 export type AddAccountSourceKey =
   | 'banks' | 'bnp' | 'bourso' | 'fortuneo' | 'lbp' | 'caisseEpargne' | 'banquePopulaire' | 'revolut'
-  | 'amex' | 'wise' | 'simplefin' | 'tr' | 'bourseDirect' | 'degiro' | 'comdirect' | 'ibkr' | 'amundi' | 'natixis'
+  | 'amex' | 'wise' | 'simplefin' | 'yomoni' | 'tr' | 'bourseDirect' | 'degiro' | 'comdirect' | 'ibkr' | 'amundi' | 'natixis'
   | 'corum' | 'sofidy' | 'louve' | 'exchanges' | 'wallets' | 'finary' | 'property' | 'manual'
 
 export interface ConnectorSearchable {
@@ -96,6 +97,7 @@ export const CONNECTOR_CATALOG: SyncConnectorEntry[] = [
   { id: 'wise', syncCategory: 'banks', labelKey: 'sync.wise.title', descKey: 'addAccount.desc.wise', icon: WiseLogo, keywords: 'wise jars transferwise', addAccount: { key: 'wise', category: 'banks' } },
   { id: 'simplefin', syncCategory: 'banks', labelKey: 'sync.simplefin.title', descKey: 'addAccount.desc.simplefin', icon: SimplefinLogo, keywords: 'simplefin us', addAccount: { key: 'simplefin', category: 'banks' } },
 
+  { id: 'yomoni', syncCategory: 'investing', labelKey: 'sync.yomoni.title', descKey: 'addAccount.desc.yomoni', icon: YomoniLogo, keywords: 'yomoni suravenir assurance vie gestion pilotee', addAccount: { key: 'yomoni', category: 'investing' } },
   { id: 'tr', syncCategory: 'investing', labelKey: 'sync.tr.title', descKey: 'addAccount.desc.tr', icon: TradeRepublicLogo, keywords: 'trade republic etf', addAccount: { key: 'tr', category: 'investing' } },
   { id: 'bourse-direct', syncCategory: 'investing', labelKey: 'sync.bourseDirect.title', descKey: 'addAccount.desc.bourseDirect', icon: BourseDirectLogo, keywords: 'bourse direct pea cto', addAccount: { key: 'bourseDirect', category: 'investing' } },
   { id: 'comdirect', syncCategory: 'investing', labelKey: 'sync.comdirect.title', descKey: 'addAccount.desc.comdirect', icon: ChartLineUp, keywords: 'comdirect depot brokerage wertpapiere', addAccount: { key: 'comdirect', category: 'investing' } },

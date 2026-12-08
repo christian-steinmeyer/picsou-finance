@@ -44,12 +44,22 @@ const FRAMEWORK_ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/revolut/webview/status/{}"),
     ("POST", "/api/revolut/webview/cancel/{}"),
     // Additive Rust endpoints (not in Java).
+    ("DELETE", "/api/comdirect/session"),
+    ("GET", "/api/comdirect/status"),
+    ("POST", "/api/comdirect/auth/complete"),
+    ("POST", "/api/comdirect/auth/initiate"),
+    ("POST", "/api/comdirect/depots"),
+    ("POST", "/api/comdirect/sync"),
     ("POST", "/api/admin/settings/ai/models"),
     ("GET", "/api/accounts/deleted"),
     ("GET", "/api/accounts/holdings"),
     ("POST", "/api/accounts/{}/restore"),
     ("PUT", "/api/admin/settings/sync-schedule"),
     ("PUT", "/api/accounts/{}/pinned"),
+    ("POST", "/api/yomoni/connect"),
+    ("POST", "/api/yomoni/sync"),
+    ("GET", "/api/yomoni/status"),
+    ("DELETE", "/api/yomoni/connection"),
 ];
 
 /// Spring and axum share the {name} syntax; a regex constraint ({id:\d+}) and the variable name

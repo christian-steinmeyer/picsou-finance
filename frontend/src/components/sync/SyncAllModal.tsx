@@ -69,6 +69,8 @@ import {
   useSyncIbkr,
   useSimplefinStatus,
   useSyncSimplefin,
+  useYomoniStatus,
+  useSyncYomoni,
   useWiseStatus,
   useSyncWise,
   useLouveStatus,
@@ -78,7 +80,7 @@ import { useAccounts } from '@/features/accounts/hooks'
 import { formatTimeAgo, isHttpUrl } from '@/lib/utils'
 import type { Account } from '@/types/api'
 import { extractTypedErrorCode } from '@/lib/connector-report'
-import { formatApiError, formatCryptoExchangeError, formatTrAuthError, isTrAttemptOverError, isTrInvalidSessionStateError, isTrSessionDeadError } from '@/lib/errors'
+import { formatApiError, formatCryptoExchangeError, formatTrAuthError, formatYomoniError, isTrAttemptOverError, isTrInvalidSessionStateError, isTrSessionDeadError } from '@/lib/errors'
 import { TrAppConfirmation } from '@/components/sync/TrAppConfirmation'
 import { syncKeys } from '@/features/sync/keys'
 import { isRevolutReady, revolutErrorLabel } from '@/features/sync/revolut-phase'
@@ -111,7 +113,7 @@ type SyncConnection = {
   running?: boolean
   id: string
   providerType: 'bank' | 'exchange' | 'wallet' | 'tr' | 'finary' | 'bourso' | 'revolut'
-    | 'amundi' | 'fortuneo' | 'bourse-direct' | 'degiro' | 'comdirect' | 'ibkr' | 'simplefin' | 'wise'
+    | 'amundi' | 'fortuneo' | 'bourse-direct' | 'degiro' | 'comdirect' | 'ibkr' | 'simplefin' | 'wise' | 'yomoni'
     | 'amex' | 'corum' | 'sofidy' | 'louve' | 'caisse-epargne' | 'banque-populaire' | 'lbp' | 'bnp' | 'cmes' | 'natixis' | 'cic'
   name: string
   status: string
@@ -139,6 +141,7 @@ const ProviderIcon: Record<SyncConnection['providerType'], React.ComponentType<{
   degiro: ChartLineUp,
   ibkr: ChartLineUp,
   simplefin: Bank,
+  yomoni: ChartLineUp,
   wise: PiggyBank,
   amex: CreditCard,
   corum: Buildings,
@@ -163,6 +166,7 @@ const REAUTH_TAB: Partial<Record<SyncConnection['providerType'], string>> = {
   degiro: 'degiro',
   ibkr: 'ibkr',
   simplefin: 'simplefin',
+  yomoni: 'yomoni',
   wise: 'wise',
   amex: 'amex',
   corum: 'corum',
@@ -259,6 +263,7 @@ export function SyncAllModal({ open, onOpenChange, onActiveSyncChange }: SyncAll
   const { data: degiroStatus } = useDegiroSessionStatus()
   const { data: ibkrStatus } = useIbkrStatus()
   const { data: simplefinStatus } = useSimplefinStatus()
+  const { data: yomoniStatus } = useYomoniStatus()
   const { data: wiseStatus } = useWiseStatus()
   const { data: amexStatus } = useProviderStatus("amex")
   const { data: corumStatus } = useProviderStatus("corum")
@@ -378,6 +383,12 @@ export function SyncAllModal({ open, onOpenChange, onActiveSyncChange }: SyncAll
       failed: simplefinStatus?.status === 'ERROR',
     },
     {
+      type: 'yomoni' as const, name: 'Yomoni', provider: 'Yomoni',
+      active: yomoniStatus?.connected ?? false, lastSyncedAt: yomoniStatus?.lastSyncedAt ?? null,
+      failed: yomoniStatus?.status === 'ERROR' || yomoniStatus?.status === 'REAUTH_REQUIRED',
+      reauth: yomoniStatus?.status === 'REAUTH_REQUIRED',
+    },
+    {
       type: 'wise' as const, name: 'Wise Jars', provider: 'Wise Jars',
       active: wiseStatus?.connected ?? false, lastSyncedAt: wiseStatus?.lastSyncedAt ?? null,
       failed: wiseStatus?.status === 'ERROR' || wiseStatus?.status === 'REAUTH_REQUIRED',
@@ -438,7 +449,7 @@ export function SyncAllModal({ open, onOpenChange, onActiveSyncChange }: SyncAll
       running: isJobRunning(cicStatus?.syncStatus),
       canReconnect: cicStatus?.canReconnect === true,
     },
-  ], [cicStatus, cmesStatus, natixisStatus, amexStatus, corumStatus, sofidyStatus, louveStatus, amundiStatus, fortuneoStatus, boursoStatus, caisseEpargneStatus, banquePopulaireStatus, lbpStatus, bnpStatus, bourseDirectStatus, comdirectStatus, degiroStatus, ibkrStatus, simplefinStatus, wiseStatus])
+  ], [cicStatus, cmesStatus, natixisStatus, amexStatus, corumStatus, sofidyStatus, louveStatus, amundiStatus, fortuneoStatus, boursoStatus, caisseEpargneStatus, banquePopulaireStatus, lbpStatus, bnpStatus, bourseDirectStatus, comdirectStatus, degiroStatus, ibkrStatus, simplefinStatus, wiseStatus, yomoniStatus])
 
   const retryBankMutation     = useRetryBankSync()
   const reconnectBankMutation = useReconnectBankSync()
@@ -460,6 +471,7 @@ export function SyncAllModal({ open, onOpenChange, onActiveSyncChange }: SyncAll
   const syncDegiroMutation       = useSyncDegiro()
   const syncIbkrMutation         = useSyncIbkr()
   const syncSimplefinMutation    = useSyncSimplefin()
+  const syncYomoniMutation = useSyncYomoni()
   const syncWiseMutation         = useSyncWise()
   const startRevolutMutation     = useStartRevolutSync()
   const confirmRevolutMutation   = useConfirmRevolutSync()
@@ -729,6 +741,9 @@ export function SyncAllModal({ open, onOpenChange, onActiveSyncChange }: SyncAll
       case 'simplefin':
         syncSimplefinMutation.mutate(undefined, rowCallbacks(formatGeneric))
         break
+      case 'yomoni':
+        syncYomoniMutation.mutate(undefined, rowCallbacks(err => formatYomoniError(err, t, 'sync.yomoni.errors.syncFailed')))
+        break
       case 'wise':
         syncWiseMutation.mutate(undefined, rowCallbacks(formatGeneric))
         break
@@ -796,6 +811,7 @@ export function SyncAllModal({ open, onOpenChange, onActiveSyncChange }: SyncAll
     syncDegiroMutation,
     syncIbkrMutation,
     syncSimplefinMutation,
+    syncYomoniMutation,
     syncWiseMutation,
     startRevolutMutation,
     syncAmexMutation,

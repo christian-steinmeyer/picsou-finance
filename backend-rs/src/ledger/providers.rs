@@ -67,9 +67,10 @@ pub fn is_comdirect_depot(account: &Account) -> bool {
             .is_some_and(|id| id.starts_with(COMDIRECT_ID_PREFIX))
 }
 
-/// A synced CORUM Life contract, comdirect depot, or provider-valued provider.
+/// Whether a provider supplies authoritative account and position valuations.
 pub fn is_provider_valued(account: &Account) -> bool {
     account.is_synced_corum_life()
+        || account.is_synced_yomoni_life()
         || is_comdirect_depot(account)
         || account
             .provider

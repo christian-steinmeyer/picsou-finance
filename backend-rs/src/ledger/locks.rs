@@ -13,6 +13,7 @@ pub enum LockedConnection {
     Comdirect,
     Corum,
     Louve,
+    Yomoni,
 }
 
 #[async_trait]
